@@ -396,8 +396,8 @@ def reconcile_runtime_paths(binary: str) -> str | None:
     if expanded_path(old_root) == os.path.normpath(app):
         return codex_config
 
-    toml_flags = os.stat(codex_config).st_flags & stat.UF_IMMUTABLE
-    config_flags = os.stat(CONFIG).st_flags & stat.UF_IMMUTABLE
+    toml_flags = is_immutable(codex_config)
+    config_flags = is_immutable(CONFIG)
     temp_toml = codex_config + ".new"
     temp_config = CONFIG + ".new"
     try:
